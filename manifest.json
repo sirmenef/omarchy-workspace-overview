@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.sirmenef.workspace-overview",
+  "name": "Workspace Overview",
+  "version": "1.0.0",
+  "author": "sirmenef",
+  "license": "MIT",
+  "description": "Full-screen workspace overview with live window thumbnails. Swipe up or hit a key to see every workspace across every monitor, click to jump, drag to move a workspace to another display.",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Overview.qml"
+  }
+}
