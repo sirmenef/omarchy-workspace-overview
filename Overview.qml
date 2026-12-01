@@ -870,11 +870,21 @@ Item {
                             ScreencopyView {
                               id: view
 
-                              captureSource: tile.modelData.wayland
+                              // Only capture while the overview is open and the
+                              // window has a real size. The plugin stays loaded
+                              // (keepLoaded), and a capture of a zero-sized
+                              // window retries forever, logging two warnings
+                              // per frame - enough to fill /run/user in hours.
+                              readonly property var ipcSize: tile.modelData.lastIpcObject
+                                ? tile.modelData.lastIpcObject.size : null
+                              readonly property bool captureable: root.opened
+                                && tile.width > 2 && tile.height > 2
+                                && !(ipcSize && (ipcSize[0] <= 0 || ipcSize[1] <= 0))
+                              captureSource: captureable ? tile.modelData.wayland : null
                               // Capturing every window off-screen while a drag
                               // is in flight is what makes it stutter; freeze on
                               // the last frame until the drop lands.
-                              live: root.opened && !root.dragging
+                              live: captureable && !root.dragging
 
                               readonly property real ar: sourceSize.height > 0
                                 ? sourceSize.width / sourceSize.height : 1.78
